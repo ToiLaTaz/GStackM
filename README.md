@@ -1,61 +1,115 @@
-# GStackM - Hệ thống Spawner & Stack Chuyên Nghiệp (Folia)
+# GStackM Wiki - Hệ thống Spawner & Stack Folia
 
 **Developer:** MinhTaz
 **Hỗ trợ:** Folia, Paper, Spigot (1.20+)
+**Phiên bản:** 1.1
 
-GStackM là plugin tối ưu hóa hiệu suất server Minecraft bằng cách gộp quái vật, vật phẩm và lồng Spawner một cách thông minh, hỗ trợ hoàn hảo cho các server lớn chạy môi trường Folia.
-
----
-
-## 🐲 Cơ chế Quái Vật (Mob Stack)
-- **Gộp quái tự động:** Quái sinh ra từ lồng sẽ tự động gộp vào 1 con đại diện trong phạm vi 50x50x50.
-- **Giới hạn Stack:** Mỗi thực thể đại diện chứa tối đa **5.000** quái.
-- **Giới hạn khu vực:** Tối đa **5 con đại diện** trong cùng một khu vực (Tối đa 25.000 quái/vùng). Khi đạt giới hạn, spawner sẽ ngừng sinh quái để chống lag.
-- **Cơ chế đánh quái:** Mỗi khi giết 1 con đại diện, số lượng stack sẽ **trừ đi 1**. Thực thể sẽ được hồi máu và tiếp tục tồn tại cho đến khi hết stack.
-
-## 📦 Cơ chế Vật Phẩm (Item Stack)
-- **Gộp vật phẩm nâng cao:** Vật phẩm rơi ra từ quái spawner gộp tối đa **256 đơn vị**.
-- **Hiển thị thông minh:** Hiện tên thực thể item theo định dạng `Tên Vật Phẩm xSố lượng`.
-- **Chỉ áp dụng cho Spawner:** Chỉ các vật phẩm rơi ra từ quái của Spawner mới được kích hoạt cơ chế gộp đặc biệt này.
-- **An toàn Tuyệt đối:** Chống dupe, chống exploit, tối ưu hóa thực thể item dưới đất.
-
-## ⛏ Cơ chế Lồng Spawner (Spawner Stack)
-- **Gộp lồng:** Cầm lồng Minecraft trên tay + **Shift + Chuột phải** vào lồng đang đặt để gộp chồng lên nhau (Vô hạn hoặc theo config).
-- **Hologram:** Hiển thị tên quái và số lượng lồng gộp phía trên khối Spawner (`Quái xSố lượng`).
-- **Cơ chế đào lồng:**
-    - **Yêu cầu:** Phải có phù phép **Mềm mại (Silk Touch)** để lấy lại vật phẩm lồng.
-    - **Có Mềm mại:**
-        - Đứng đào: Lấy 1 lồng, trừ 1 stack tại chỗ.
-        - Shift đào: Lấy toàn bộ lồng đã gộp.
-    - **Không có Mềm mại:**
-        - Đứng đào: Phá hủy 1 lồng gộp, rớt EXP Minecraft mặc định.
-        - Shift đào: Phá hủy toàn bộ lồng, rớt lượng lớn EXP tương ứng tổng stack.
-
-## 🛠 Lệnh & Quyền hạn
-- `/gstack reload` - Tải lại cấu hình plugin (Quyền: `gstack.admin`).
-- Tích hợp trực tiếp với lồng Minecraft Vanilla, không cần lệnh lấy lồng riêng.
+## 🌟 Giới thiệu
+GStackM là giải pháp tối ưu hóa hiệu suất server Minecraft hàng đầu cho môi trường đa luồng (Folia). Plugin tập trung vào việc xử lý thông minh các thực thể (mobs), vật phẩm (items) và lồng sinh quái (spawners) để giảm thiểu tài nguyên sử dụng trong khi vẫn giữ nguyên trải nghiệm gameplay hấp dẫn.
 
 ---
 
-## ⚙ Cấu hình (config.yml)
+## � Tính năng
+
+### 1. Hệ thống Spawner Stack
+- **Gộp lồng thủ công:** Người chơi cầm Spawner trên tay và **Shift + Chuột phải** vào Spawner đã đặt để gộp.
+- **Tăng tốc độ sinh quái:** Thay vì spawn nhiều quái, spawner gộp sẽ tăng số lượng mob sinh ra trong một lần hoặc gộp mob ngay khi sinh ra.
+- **Hologram:** Hiển thị thông tin trực quan trên lồng (Ví dụ: `Zombie x10`).
+- **Cơ chế thu hoạch (Silk Touch):**
+  - **Đứng đào:** Lấy 1 spawner từ stack.
+  - **Shift + Đào:** Lấy toàn bộ stack spawner.
+  - *Không có Silk Touch sẽ chỉ nhận được EXP.*
+
+### 2. Hệ thống Mob Stack
+- **Chỉ gộp quái Spawner:** Quái tự nhiên được giữ nguyên để bảo đảm trải nghiệm survival.
+- **Spawn theo Timer:** Sử dụng cơ chế timer định kỳ (mặc định 40s) thay vì sinh quái ngẫu nhiên liên tục, giúp giảm lag đáng kể.
+- **Cơ chế cộng dồn:** Khi đến chu kỳ spawn, plugin tìm mob gần đó để cộng thêm chỉ số stack thay vì tạo entity mới.
+- **Despawn:** Tự động xóa mob spawner nếu không có người chơi gần đó trong thời gian dài (Configurable).
+
+### 3. Hệ thống Item Stack
+- **Gộp thông minh:** Tự động gộp vật phẩm rơi ra từ quái spawner.
+- **Hiển thị:** Tên vật phẩm + số lượng (Ví dụ: `Thịt thối x64`).
+- **Tối ưu:** Giảm số lượng entity item trên mặt đất.
+
+---
+
+## ⚙ Cấu hình & Tùy chỉnh
+
+### 📄 `config.yml`
+File cấu hình chính của plugin.
+
 ```yaml
+# Cài đặt Mob Stack
 stack-settings:
-  max-stack-per-entity: 5000
-  max-representatives: 5
-  scan-range: {x: 50, y: 50, z: 50}
+  max-stack-per-entity: 5000     # Số lượng stack tối đa cho 1 mob
+  max-representatives: 5         # Số lượng mob đại diện tối đa trong 1 vùng
+  mob-stack-radius: 5            # Bán kính tìm mob để gộp
 
+# Cài đặt Spawner
 spawner-settings:
-  max-spawner-stack: -1 # -1 là vô hạn
+  max-spawner-stack: -1          # Giới hạn gộp lồng (-1 là không giới hạn)
+  spawn-period: 800              # Chu kỳ spawn (ticks). 20 ticks = 1s.
+  activation-range: 16           # Khoảng cách người chơi cần đứng gần để spawner hoạt động
   hologram:
-    enabled: true
-    format: "§e%type% §fx%amount%"
+    enabled: true                # Bật/tắt hologram trên spawner
+    format: "&e%type% &fx%amount%" # Định dạng hologram
 
+# Cài đặt Despawn (Xóa quái)
+despawn-settings:
+  enabled: true                  # Bật tính năng
+  time: 600                      # Thời gian (giây) không có người chơi sẽ xóa mob
+  player-check-range: 32         # Phạm vi kiểm tra người chơi
+
+# Cài đặt Drop
 drop-settings:
-  only-spawner-mobs: true
-  max-item-stack: 256
-  multiply-drops: true
-  max-item-drops-to-render: 64
+  only-spawner-mobs: true        # Chỉ gộp item từ quái spawner
+```
+
+### 📄 `mobs.yml` (Tùy chỉnh Hiển thị)
+Tại đây bạn có thể dịch tên quái, lore của lồng spawner và định dạng tên lồng.
+
+```yaml
+# Định dạng tên hiển thị của Spawner Item
+# %name% sẽ được thay thế bằng tên mob (ở dưới)
+display-name: "&e&l%name% &fSpawner"
+
+# Lore (mô tả) của Spawner Item
+spawner-lore:
+  - ""
+  - "&7> Ngồi để gộp lồng"
+  - "&7> Ngồi để tháo toàn bộ"
+  - ""
+  - "&e> bbinverse.site"
+
+# Tên hiển thị của từng loại Mob
+names:
+  PIG: "Heo"
+  ZOMBIE: "Thây Ma"
+  SKELETON: "Bộ Xương"
+  # Thêm các mob khác tại đây...
 ```
 
 ---
-*Phát triển bởi MinhTaz với sự tối ưu hóa cao nhất cho môi trường đa luồng.*
+
+## � Lệnh & Quyền hạn (Commands & Permissions)
+
+| Lệnh | Mô tả | Quyền hạn |
+|------|-------|-----------|
+| `/gstack reload` | Tải lại toàn bộ file cấu hình (`config.yml`, `mobs.yml`, `data`). | `gstack.admin` |
+| `/gstack give <player> <type> [amount]` | Trao Spawner cho người chơi với tên và lore chuẩn. | `gstack.admin` |
+
+---
+
+## ❓ Câu hỏi thường gặp (FAQ)
+
+**Q: Plugin có hỗ trợ Paper/Spigot thường không?**
+A: Có! Tuy được tối ưu cho Folia, GStackM vẫn hoạt động tốt trên Paper và Spigot 1.20+.
+
+**Q: Tại sao quái tự nhiên không gộp?**
+A: Đây là tính năng. Plugin tập trung tối ưu hóa farm quái (spawners) mà không làm ảnh hưởng đến trải nghiệm sinh tồn tự nhiên.
+
+**Q: Làm sao để đổi tên Spawner thành tiếng Việt?**
+A: Bạn hãy chỉnh sửa file `mobs.yml`. Thay đổi `display-name` và danh sách `names`.
+
+---
+*Wiki được cập nhật lần cuối cho phiên bản 1.1.*
